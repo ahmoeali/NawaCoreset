@@ -1,0 +1,42 @@
+# Phase 0-f & Phase 3: Pre-Registered Final Evaluation Protocol (Freeze with `git tag protocol-v1`)
+suite_name: protocol_final
+output_csv: results/V07/protocol_final.csv
+evaluation_mode: final_test
+budgets: [0.01, 0.02, 0.05, 0.10]
+repetitions: 5
+primary_metrics: [macro_f1, pr_auc_target, balanced_accuracy]
+datasets: [chb_mit, creditcard, fashion_cnn, covertype]
+e2_budgets: [0.10, 0.20, 0.30]
+methods:
+  - full
+  - full_balanced
+  - random_uniform
+  - random_rebalanced
+  - boundary_is
+  - kmeans_centroids
+  - kcenter_greedy
+  - herding
+  - nawa_v20
+  - nawa_v21
+models: [logreg, random_forest, xgboost, rbf_svm, knn]
+experiments: [E1, E2, E3, E4, E5, E6, E8]
+smoke: false
+# Values below are defaults pending Gate 2 lock after Phase 2 (`dev.yaml`); freeze before running Phase 3!
+nawa_v21:
+  min_scale: 0.10
+  scale_power: 2.0
+  allocation_power: 0.72
+  weight_mode: adaptive_log
+  gamma_0: 0.50
+  r_0: 0.05
+  output: centroid
+  label_safe_radius: 0.45
+  num_landmarks: 16
+  principal_projection: true
+  post_block_merge: true
+stats:
+  test: wilcoxon
+  correction: holm
+  alpha: 0.05
+  global: friedman_nemenyi
+

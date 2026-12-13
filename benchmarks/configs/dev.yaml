@@ -1,0 +1,43 @@
+# Phase 2: Development, Single-Factor Ablation, and Sensitivity Tuning
+# GOLDEN RULE: Runs STRICTLY on internal validation splits (`evaluation_mode: dev_val`)
+# of `creditcard` and `fashion_cnn`. Held-out test splits and held-out datasets are locked.
+suite_name: dev_ablation
+output_csv: results/V07/dev_ablation.csv
+evaluation_mode: dev_val
+repetitions: 3
+budgets: [0.01, 0.02, 0.05, 0.10]
+datasets: [creditcard, fashion_cnn]
+methods: [random_rebalanced, nawa_v20, nawa_v21]
+models: [logreg, random_forest, xgboost, knn]
+primary_metrics: [macro_f1, pr_auc_target, balanced_accuracy]
+experiments: [ablation]
+smoke: false
+nawa_v21:
+  min_scale: 0.10
+  scale_power: 2.0
+  allocation_power: 0.72
+  weight_mode: adaptive_log
+  gamma_0: 0.50
+  r_0: 0.05
+  output: centroid
+  label_safe_radius: 0.45
+  num_landmarks: 16
+  principal_projection: true
+  post_block_merge: true
+ablation_factors:
+  boundary_aware: [false, true]
+  anchor_only_scale: [true, false]
+  scale_power: [1.0, 2.0]
+  allocation_power: [0.0, 0.5, 0.72, 1.0]
+  weight_mode: [none, raw, log, adaptive_log]
+  output: [centroid, medoid]
+  num_landmarks: [1, 16]
+  post_block_merge: [false, true]
+  label_safe_radius: [null, 0.45]
+  min_scale: [0.05, 0.10, 0.20, 0.40]
+stats:
+  test: wilcoxon
+  correction: holm
+  alpha: 0.05
+  global: friedman_nemenyi
+
