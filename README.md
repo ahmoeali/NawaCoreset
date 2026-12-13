@@ -1,162 +1,186 @@
-# 🌟 NawaCoreset v2: Conformal Outlier-Robust Boundary-Aware Coreset Engine
+# 🌟 NawaCoreset v2.1: Conformal Outlier-Robust Boundary-Aware Coreset Engine
 
 [![C++17](https://img.shields.io/badge/C++-17-blue.svg)](https://en.cppreference.com/w/cpp/17)
 [![OpenMP](https://img.shields.io/badge/Parallelism-OpenMP-orange.svg)](https://www.openmp.org/)
 [![PyBind11](https://img.shields.io/badge/Python-PyBind11-green.svg)](https://github.com/pybind/pybind11)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![scikit-learn](https://img.shields.io/badge/API-scikit--learn%20Compatible-yellow.svg)](https://scikit-learn.org/)
 
-**NawaCoreset** (مستوحى من الكلمة العربية *"نواة"* — Coreset) هو محرك حاسوبي فائق السرعة وموازي مكتوب بلغة **C++17 / OpenMP** مخصص لضغط وتكميم البيانات عالية الأبعاد وغير المتوازنة (**Conformal Boundary-Aware High-Compression Coreset Construction**).
+**NawaCoreset v2.1** (مستوحى من الكلمة العربية *"نواة"* — Coreset) هو محرك حاسوبي متوازٍ مكتوب بلغة **C++17 / OpenMP** ومغلف بحزمة Python موحدة متوافقة مع `scikit-learn` (`nawacoreset`)، ومخصص لضغط وتكميم البيانات عالية الأبعاد وغير المتوازنة (**Conformal Outlier-Robust Boundary-Aware Coreset Construction**) مع دعم أرشيفات **`.nawa`** المحمولة والموثقة ببصمة `SHA-256`.
 
-يقوم المحرك باختزال مئات آلاف النقاط البياناتية إلى **نواة مصغرة موزونة (Weighted Coreset)** بنسبة ضغط تتراوح بين **90% و99%** مع حماية عالية الدقة لحدود القرار الفاصلة (`Decision Boundaries`) والأنماط النادرة الحرجة (`Rare Sub-Clusters & Extreme Minority Classes`)، مما يسمح بتدريب نماذج التعلم الآلي (`RandomForest`, `XGBoost`, `RBF-SVM`, `k-NN`, `LogisticRegression`) بسرعة تفوق البيانات الكاملة بـ **10x إلى 112x** وخفض استهلاك الذاكرة النشطة (`Active RAM`) بنسبة **84%–89%**، بل والتفوق على تدريب البيانات الكاملة (`100% Full Data`) في استدعاء الحالات الحرجة النادرة (**Super-Efficiency**).
-
----
-
-## 🎬 الوسائط التعليمية والمحاكي التفاعلي (Educational Explainer & Simulator)
-
-لتوضيح آلية عمل **NawaCoreset v2** خطوة بخطوة (بأسلوب `3Blue1Brown` المرئي):
-- 🎥 **الفيديو التعليمي الكامل (`HD 1280×720 MP4`):** [`results/NawaCoreset_V2_Educational_Explainer.mp4`](results/NawaCoreset_V2_Educational_Explainer.mp4)
-- 🖼️ **العرض المتحرك السريع (`GIF`):** [`results/NawaCoreset_V2_Educational_Explainer.gif`](results/NawaCoreset_V2_Educational_Explainer.gif)
-- 🌐 **المحاكي التفاعلي في المتصفح (`HTML5 Canvas`):** [`results/NawaCoreset_V2_Interactive_Player.html`](results/NawaCoreset_V2_Interactive_Player.html)
-
-![مراحل عمل خوارزمية NawaCoreset v2](reports/V04/fig1_algorithm_pipeline_steps.png)
+يقوم المحرك باختزال مجموعات البيانات الضخمة إلى **نواة مصغرة موزونة (Weighted Coreset)** بنسبة ضغط تتراوح بين **90% و99%** مع حماية عالية الدقة لحدود القرار (`Decision Boundaries`) والأنماط النادرة الحرجة (`Rare Sub-Clusters & Extreme Minority Classes`)، مما يتيح تدريب نماذج التعلم الآلي (`RandomForest`, `XGBoost`, `RBF-SVM`, `k-NN`, `LogisticRegression`) بسرعة تفوق البيانات الكاملة بـ **10x إلى 112x** وخفض استهلاك الذاكرة النشطة (`Active RAM`) بنسبة **84%–89%**.
 
 ---
 
-## 📌 أبرز نتائج التعميم العابر للمجالات (Multi-Domain Generalization Highlights — V04)
+## 📐 الركائز الرياضية والهندسية لـ NawaCoreset v2.1
 
-تم تقييم **NawaCoreset v2** عبر **4 مجالات حقيقية متصلة** أمام `Stratified Random Sampling` و`K-Means` وبيانات التدريب الكاملة `100% Full Data`:
-
-### 1️⃣ المجال الطبي العصبي: `CHB-MIT Raw Scalp EEG` (`248,364` نافذة تدريب × `28` ميزة طيفية وزمنية متصلة)
-- **تفوق كاسح 15/15 (`100%`):** تفوقت `NawaCoreset v2` على `Random Sampling` في جميع النماذج الـ 5 وجميع ميزانيات الضغط (`90%`, `95%`, `98%`) في كل من `Macro-F1` و`Seizure Recall (Ictal)`.
-- **الكفاءة الفائقة (`Super-Efficiency`):** عند ضغط **95%** (`5%` فقط من البيانات = `12,427` نقطة)، حقق `XGBoost` على نواة `NawaCoreset v2` استدعاء نوبات صرع **`26.19%`** و`Macro-F1 = 49.09%`، متفوقاً على التدريب على البيانات الكاملة `100%` (`25.20%` Recall و`47.42%` F1) ومتفوقاً على العشوائي بـ **`+16.24%`**!
-- **توفير الموارد العتادية:** خفض الذاكرة النشطة `Active RAM` بنسبة **84.2%** (`819.7 MB -> 129.3 MB`) وزمن المعالج بنسبة **93.4%** (`216.1s -> 14.3s`).
-
-### 2️⃣ المجال المالي والأمن السيبراني: `Kaggle ULB Credit Card Fraud` (`227,845` معاملة تدريب، عدم توازن `577:1`)
-- **تفوق كاسح 15/15 (`100%`):** تفوقت `NawaCoreset v2` على `Random Sampling` في جميع الـ 15 تجربة في كشف الاحتيال المالي (`Fraud Recall`) بفارق يتراوح بين **`+11.63%`** و**`+51.63%`**.
-- **الكفاءة الفائقة (`Super-Efficiency`):** عند ضغط **90%** (`10%` من البيانات)، تفوقت النماذج المدربة على `NawaCoreset v2` على **100% من البيانات الكاملة** في كشف الاحتيال:
-  - `RandomForest`: **`87.76%`** مقابل `82.65%` للبيانات الكاملة (`+5.11%`) ومقابل `75.51%` للعشوائي (`+12.24%`).
-  - `XGBoost`: **`87.76%`** مقابل `78.57%` للبيانات الكاملة (`+9.19%`) ومقابل `75.31%` للعشوائي (`+12.45%`).
-- **عند الضغط الفائق 98% (`2%` فقط):** حقق `RandomForest` تسريعاً قدره **`112.7x`** مع الحفاظ على استدعاء احتيال **`82.65%`** مقابل `53.88%` للعشوائي (**`+28.78%`**).
-
-### 3️⃣ الرؤية الحاسوبية العميقة: `Fashion-MNIST` & `MNIST` (`2D-CNN 64-D Embeddings`)
-- **حماية الأنماط النادرة داخل الفئة الواحدة (`Intra-Class Rare Sub-Clusters @ 98.5% Compression`):** تفوقت `NawaCoreset v2` على `Stratified Random` بفارق **`+11.20%` إلى `+47.72%`** في استدعاء الأنماط الفرعية النادرة (`Rare-Pattern Recall`) عبر جميع النماذج.
-- **عند الضغط الفائق 98% على `Fashion-MNIST`:** تفوقت على العشوائي في 4 من 5 نماذج (`k-NN +1.72% Acc / +3.09% Worst-Class Recall` بتسريع `36.1x`، و`RandomForest +1.16% Acc` بتسريع `46.7x`).
-
----
-
-## 📐 الركائز الرياضية الخمس لخوارزمية NawaCoreset v2
-
-1. **التخصيص الطبقي شبه الخطي للميزانية (`Sublinear Effective Sample Class Allocation`):**
-   $$K_c \propto N_c^{\gamma}, \quad \gamma = 0.72, \quad \sum_{c=1}^{C} K_c = \alpha N$$
-   يمنع تلاشي الفئات الحرجة النادرة عند نسب الضغط العالية (`90%–98%`) مع الحفاظ الصارم على إجمالي ميزانية الضغط $\alpha N$.
-2. **معامل التحجيم المطابق الواعي بالحدود (`Conformal Boundary Scaling`):**
-   $$s_i = \text{clip}\left(\frac{m_i}{\text{median}(m_c)}, \, s_{\min}, \, 1.0\right), \quad s_{\min} = 0.10$$
-   حيث $m_i = \|x_i - \text{NN}_{\text{enemy}}(x_i)\|_2$ مسافة أقرب نقطة من فئة معاكسة؛ مما يفرض كرات عالية الدقة (`0.10×`) على الحدود وكرات ضغط واسعة (`1.0×`) في قلب الفئة الآمن.
-3. **الفهرسة المكانية بـ LSH وتثبيت المراكز (`Fixed-Anchor Ball Covering`):**
-   ترتيب النقاط تنازلياً حسب كثافة دلاء `LSH` وتثبيت مراكز الكرات $a_k$ لمنع انحراف المتوسط المتحرك (`Snowball Centroid Drift`).
-4. **معايرة نصف القطر بالبحث الثنائي لتغطية 95% (`Outlier-Robust 95% Core Calibration`):**
-   البحث الثنائي عن أصغر نصف قطر $\varepsilon^*$ يغطي `95%` من قلب الفئة مع عزل الـ `5%` الشاذة وسقف سعة قصوى للكرة الواحدة $C_{\max} = \max(2, \lceil 3.5 N_c / K_c \rceil)$.
-5. **تهذيب الأوزان اللوغاريتمي داخل الفئة (`Within-Class Log-Tempered Weights`):**
-   $$\tilde{w}_k = 1.0 + 0.5 \ln\left(1 + \frac{w_k}{\bar{w}_c}\right)$$
-   يمنع النقاط الداخلية ذات الأوزان الضخمة من طمس نقاط الحدود الدقيقة أثناء بناء أشجار القرار وحساب دالة الخسارة.
+1. **التخصيص الطبقي شبه الخطي بآلية Water-Filling ([`nawacoreset/allocation.py`](nawacoreset/allocation.py)):**
+   $$K_c \propto N_c^{\gamma}, \quad \gamma = 0.72, \quad \sum_{c=1}^{C} K_c = K = \text{round}(\alpha N)$$
+   يمنع تلاشي الفئات النادرة عند نسب الضغط العالية مع احترام قيود الحد الأدنى (`min_per_class`) وإجمالي الميزانية الصارم.
+2. **استشعار الحدود عبر المعالم المتعددة (`Multi-Landmark Farthest-Point` في [`src/compressor.cpp`](src/compressor.cpp)):**
+   اختيار $M$ معلماً لكل فئة (`num_landmarks = 16`) بطريقة أبعد نقطة (`Farthest-Point Sampling`) لتمثيل الأشكال غير المحدبة (كالحلقات والأهلة)، ثم حساب هامش أقرب عدو $m_i = \min_{x_j : y_j \neq y_i} \|x_i - x_j\|_2$ بالتوازي عبر OpenMP + SIMD.
+3. **معامل التحجيم المطابق الواعي بالحدود (`Conformal Boundary Scaling`):**
+   $$s_i = \text{clip}\left(\left(\frac{m_i}{\text{median}(m_c)}\right)^p, \, s_{\min}, \, 1.0\right), \quad s_{\min} = 0.10, \; p = 2.0$$
+   يفرض كرات مجهرية دقيقة (`0.10×`) على حدود القرار وكرات ضغط واسعة (`1.0×`) في القلب الآمن، مع قاعدة تغطية غير متماثلة $\frac{\|x_i - a_k\|_2}{\min(s_i, s_k)} \le \varepsilon^*$.
+4. **تقسيم الفئات الضخمة عبر المحور الرئيسي وتوحيد الكتل (`Principal Axis Blocking & Consolidation`):**
+   عند تجاوز عدد نقاط الفئة `7500` نقطة، يتم إسقاطها على المحور الرئيسي الأول عبر **Power Iteration** بتعقيد $O(N \cdot D)$، وتُضغط الكتل ثم تُدمج حوافها (`post_block_merge`) لمطابقة الحصة المطلوبة بدقة.
+5. **التغطية المثبتة والمقاومة للشواذ (`95% Core Coverage + Capacity Cap`):**
+   تثبيت المراسي (`Fixed Anchors`) لمنع انجراف المتوسط المتحرك (`Snowball Centroid Drift`)، ومعايرة $\varepsilon^*$ عبر 18 خطوة بحث ثنائي لتغطية `95%` من قلب الفئة مع عزل الـ `5%` الشاذة وسقف سعة $C_{\max} = \max(4, \lfloor 3 N_c / K_c \rfloor)$.
+6. **وضعا المخرجات وحفظ التسمية (`centroid` و `medoid`):**
+   - **`centroid`:** متوسطات موزونة داخل قلب الكرة مع خيار قيد المبرهنة 1 (`label_safe_radius`، مثل `0.45`) لمنع عبور حدود القرار (`zero 1-NN flip`).
+   - **`medoid`:** إرجاع صفوف البيانات الأصلية حرفياً عبر `anchor_indices_` (مثالي للنصوص والصور والبيانات الحساسة للتركيب الأصلي).
+7. **تهذيب الأوزان التكيفي مع الميزانية (`adaptive_log` في [`nawacoreset/weights.py`](nawacoreset/weights.py)):**
+   $$\tilde{w}_k = 1.0 + \gamma(r) \cdot \ln\left(1 + \frac{w_k}{\text{median}(w_c)}\right), \quad \gamma(r) = \gamma_0 \cdot \min\left(1, \frac{r}{r_0}\right)$$
+   يمنع طغيان الكرات الداخلية الضخمة على نقاط الحدود عند نسب الضغط الشديدة ($r < r_0 = 0.05$).
 
 ---
 
-## 📂 هيكل المشروع والملفات المرجعية (Repository Structure)
+## 📂 هيكل المشروع الحالي (Repository Structure)
 
 ```text
 NawaCoreset/
-├── CMakeLists.txt                                 # إعدادات بناء محرك C++17 / OpenMP / PyBind11
-├── real_world_benchmark.py                        # القياس المعياري الشامل واستهلاك الذاكرة (RAM & CPU)
-├── evaluate.py                                    # القياس المعياري للبيانات الافتراضية
 ├── src/
-│   ├── compressor.hpp                             # تعريف محرك FastCompressor (v1 & v2)
-│   ├── compressor.cpp                             # التنفيذ المتوازي لـ NawaCoreset v2 بـ C++17 و OpenMP
-│   └── bindings.cpp                               # ربط PyBind11 مع Python
+│   ├── compressor.hpp               # تعريف البنى (CompressedPoint, CompressOptions) ومحرك FastCompressor
+│   ├── compressor.cpp               # التنفيذ المتوازي لـ NawaCoreset V2.1 بلغة C++17 / OpenMP / SIMD
+│   └── bindings.cpp                 # ربط PyBind11 مع NumPy (Zero-Copy مع تحرير GIL)
+├── nawacoreset/
+│   ├── __init__.py                  # الواجهة الموحدة للحزمة
+│   ├── core.py                      # فئة NawaCoresetV2 و CoresetClassifier المتوافقة مع scikit-learn
+│   ├── allocation.py                # التخصيص شبه الخطي Water-Filling
+│   ├── weights.py                   # أوضاع الأوزان: adaptive_log, log, raw, none
+│   ├── diagnostics.py               # مقاييس الجودة الجوهرية (Flip Rate, Coverage, MMD, Loss Error)
+│   ├── io.py                        # حفظ/تحميل/تحقق أرشيفات .nawa المحمولة + التصدير لـ CSV/Parquet
+│   ├── cli.py                       # واجهة سطر الأوامر (python -m nawacoreset ...)
+│   └── _engine.py                   # الجسر البرمجي لمحرك C++ وإدارة مسارات DLL على Windows
+├── tests/                           # اختبارات Pytest الشاملة (24 اختباراً للخصائص والـ API و I/O)
+├── benchmarks/
+│   ├── run_suite.py                 # مشغّل التجارب الموحد القابل للاستئناف (E1–E8 & Ablation)
+│   ├── datasets.py                  # تحميل وتقسيم البيانات بدون تسريب (CHB-MIT, CreditCard, Fashion-MNIST...)
+│   ├── baselines.py                 # طرق المقارنة المرجعية (Random, K-Means, V2.0, V2.1...)
+│   ├── models.py                    # تغليف النماذج (LogisticRegression, RF, XGBoost, RBF-SVM, k-NN)
+│   ├── metrics.py                   # مقاييس الدقة والاستدعاء والتخزين
+│   └── configs/                     # ملفات الإعداد: smoke.yaml, dev.yaml, protocol_final.yaml
+├── analysis/                        # سكربتات التحليل الإحصائي (Holm, Cliff's Delta, Friedman/Nemenyi, الجداول والرسوم)
 ├── experiments/
-│   ├── multi_domain_generalization.py             # اختبار التعميم العابر للمجالات (EEG, Fraud, CNN)
-│   ├── killer_regimes_benchmark.py                # تجارب الأنظمة الحرجة والأنماط الفرعية النادرة
-│   ├── boundary_aware_ablation.py                 # دراسة الاستئصال (Ablation Study: V1 vs V2 vs KMeans vs Random)
-│   ├── generate_v04_report_charts.py              # توليد الرسوم البيانية البحثية بدقة 300 DPI
-│   └── generate_educational_video.py              # توليد الفيديو التعليمي (.mp4 / .gif) بدعم العربية
-├── results/
-│   ├── NawaCoreset_V2_Educational_Explainer.mp4   # الفيديو التعليمي الكامل (HD 720p)
-│   ├── NawaCoreset_V2_Educational_Explainer.gif   # النسخة المتحركة السريعة (GIF)
-│   ├── NawaCoreset_V2_Interactive_Player.html     # المحاكي التفاعلي في المتصفح (HTML5)
-│   └── multi_domain_generalization.csv            # البيانات الجدولية الكاملة للتجارب
-└── reports/
-    └── V04/
-        ├── NawaCoreset_V2_MultiDomain_Final_Report.md   # التقرير المرجعي الشامل لكافة النتائج
-        ├── NawaCoreset_V2_IEEE_Paper.tex                # مسودة الورقة البحثية بصيغة IEEEtran LaTeX
-        ├── NawaCoreset_V2_Paper_Manuscript_AR_EN.md     # المخطوطة ثنائية اللغة + دليل الرد على المحكّمين
-        ├── fig1_algorithm_pipeline_steps.png            # الشكل 1: مراحل الخوارزمية الأربع
-        ├── fig5_multi_domain_generalization.png         # الشكل 5: التعميم العابر للمجالات
-        ├── fig6_killer_regimes_and_ablation.png         # الشكل 6: الأنماط النادرة ودراسة الاستئصال
-        └── fig7_super_efficiency_vs_full100.png         # الشكل 7: الكفاءة الفائقة مقابل 100% من البيانات
+│   ├── chb_raw_loader.py            # القارئ التدفقي لبيانات CHB-MIT Scalp EEG من الأرشيف المضغوط
+│   └── multi_domain_generalization.py
+├── build_engine.py                  # سكربت البناء والتحقق التلقائي لمحرك C++ (Windows / Linux)
+├── CMakeLists.txt                   # إعدادات CMake البديلة لبناء fast_compressor_core
+├── real_world_benchmark.py          # أداة قياس استهلاك الذاكرة (Active RAM) وزمن المعالج
+└── requirements.txt                 # المكتبات المطلوبة
 ```
 
 ---
 
-## 💻 الاستخدام المباشر في Python (`NawaCoreset v2`)
+## ⚙️ التثبيت وبناء المحرك (Installation & Build)
 
+1. **تثبيت الاعتماديات:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. **التحقق من محرك C++ أو بناؤه تلقائياً:**
+   ```bash
+   python build_engine.py
+   ```
+   - على **Windows + Python 3.13 (64-bit)**: يتوفر الملف المترجم الجاهز `fast_compressor_core.cp313-win_amd64.pyd` مع ملفات تشغيل MinGW (`libgomp-1.dll`, `libstdc++-6.dll`, `libgcc_s_seh-1.dll`, `libwinpthread-1.dll`) ويعمل فوراً.
+   - على **Linux أو إصدارات Python الأخرى**: يقوم `build_engine.py` بتجميع ملفات `src/` عبر `g++` تلقائياً (استخدم `--force` لإعادة البناء القسري).
+
+---
+
+## 💻 الاستخدام المباشر في Python (`nawacoreset` V2.1 API)
+
+### 1. ضغط البيانات وتمرير الأوزان لنموذج تعلم آلي
 ```python
-import numpy as np
-import fast_compressor_core as fcc
 from sklearn.ensemble import RandomForestClassifier
+from nawacoreset import NawaCoresetV2
 
-# 1. حساب معامل التحجيم المطابق الواعي بحدود القرار (C++ OpenMP)
-scales = fcc.FastCompressor.compute_boundary_scales(
-    X_train, y_train, min_scale=0.10, max_ref_per_class=4000
+selector = NawaCoresetV2(
+    target_ratio=0.10,          # الاحتفاظ بـ 10% (ضغط 90%)
+    weight_mode="adaptive_log", # تهذيب الأوزان التكيفي
+    output="centroid",          # "centroid" أو "medoid" للعينات الأصلية حرفياً
+    random_state=42,
 )
+X_core, y_core = selector.fit_resample(X_train, y_train)
+w_core = selector.sample_weight_
 
-# 2. استخراج نواة NawaCoreset v2 بميزانية 10% (ضغط 90%) لكل فئة
-coreset_X, coreset_y, coreset_w = [], [], []
-for cls in np.unique(y_train):
-    mask = (y_train == cls)
-    X_c, s_c = X_train[mask], scales[mask]
-    target_k = max(5, int(0.10 * len(X_c)))
-
-    c_X, c_w = fcc.FastCompressor.compress_budget_v2(
-        X_c, s_c, target_m=target_k, num_bands=12, min_scale=0.10
-    )
-    # تهذيب الأوزان اللوغاريتمي داخل الفئة
-    c_w = 1.0 + 0.5 * np.log1p(c_w / max(float(np.mean(c_w)), 1e-6))
-
-    coreset_X.append(c_X)
-    coreset_y.append(np.full(len(c_X), cls, dtype=y_train.dtype))
-    coreset_w.append(c_w)
-
-X_core = np.vstack(coreset_X)
-y_core = np.concatenate(coreset_y)
-w_core = np.concatenate(coreset_w)
-
-# 3. تدريب النموذج بسرعة فائقة مع تمرير الأوزان (sample_weight)
-clf = RandomForestClassifier(n_estimators=100, class_weight="balanced_subsample", n_jobs=-1)
+clf = RandomForestClassifier(n_estimators=100, n_jobs=-1, random_state=42)
 clf.fit(X_core, y_core, sample_weight=w_core)
 ```
 
----
+### 2. الدمج المباشر داخل أنبوب `scikit-learn` عبر `CoresetClassifier`
+```python
+from sklearn.linear_model import LogisticRegression
+from nawacoreset import CoresetClassifier, NawaCoresetV2
 
-## 🚀 أوامر تشغيل التجارب المعيارية (CLI Benchmarks)
+model = CoresetClassifier(
+    coreset=NawaCoresetV2(target_ratio=0.10),
+    estimator=LogisticRegression(max_iter=1000),
+)
+model.fit(X_train, y_train)
+preds = model.predict(X_test)
+```
 
-```bash
-# 1. تشغيل اختبار التعميم العابر للمجالات (CHB-MIT EEG + CreditCard Fraud + Fashion-MNIST CNN)
-python experiments/multi_domain_generalization.py --use-gpu
+### 3. حفظ واستعادة أرشيف `.nawa` المحمول
+```python
+from nawacoreset import NawaCoresetV2, load
 
-# 2. تشغيل تجارب الأنظمة الحرجة والأنماط الفرعية النادرة (MNIST CNN-64D + Rare Sub-Clusters)
-python experiments/killer_regimes_benchmark.py
+sel = NawaCoresetV2(target_ratio=0.10, output="medoid").fit(X_train, y_train)
+print("Selected row indices:", sel.anchor_indices_)
+sel.save("dataset_10pct.nawa", include_anchor_indices=True)
 
-# 3. تشغيل قياس استهلاك الذاكرة النشطة (RAM) وزمن المعالج (CPU) لكل مجال
-python real_world_benchmark.py --dataset chb_mit --output-dir results/chb_mit_profile
-python real_world_benchmark.py --dataset creditcard --output-dir results/creditcard_profile
-python real_world_benchmark.py --dataset fashion_mnist --output-dir results/fashion_profile
-
-# 4. إعادة توليد الفيديو التعليمي (.mp4 / .gif) والرسوم البيانية البحثية (300 DPI)
-python experiments/generate_educational_video.py
-python experiments/generate_v04_report_charts.py
+ds = load("dataset_10pct.nawa", verify_checksums=True)
+X_core, y_core, w_core = ds.X, ds.y, ds.weights()
 ```
 
 ---
 
-## 📜 الترخيص (License)
-هذا المشروع مرخص تحت رخصة **MIT** — راجع ملف [LICENSE](LICENSE) للمزيد من التفاصيل.
+## 🖥️ واجهة سطر الأوامر (`python -m nawacoreset`)
+
+```bash
+# ضغط ملف CSV أو Parquet أو NPZ إلى أرشيف .nawa موثق بـ SHA-256
+python -m nawacoreset compress data.csv --target label --ratio 0.10 -o data_10pct.nawa
+
+# عرض معلومات وبيانات الأرشيف
+python -m nawacoreset info data_10pct.nawa
+
+# التحقق التشفيري من سلامة الأرشيف (SHA-256)
+python -m nawacoreset verify data_10pct.nawa
+
+# تصدير النواة المضغوطة مع عمود sample_weight إلى CSV أو Parquet
+python -m nawacoreset export data_10pct.nawa --format csv -o data_10pct.csv
+```
+
+---
+
+## 🧪 الاختبارات والتجارب المعيارية (Tests & Benchmarks)
+
+### 1. تشغيل اختبارات الوحدة والخصائص الرياضية (`24` اختباراً)
+```bash
+python -m pytest tests/ -v
+```
+
+### 2. تشغيل منظومة التجارب الموحدة ([`benchmarks/run_suite.py`](benchmarks/run_suite.py))
+```bash
+# اختبار سريع (Smoke Test)
+python -m benchmarks.run_suite --config benchmarks/configs/smoke.yaml
+
+# تجارب التطوير (Validation Splits)
+python -m benchmarks.run_suite --config benchmarks/configs/dev.yaml
+
+# البروتوكول البحثي الكامل (مع تسريع GPU لـ XGBoost عند توفر CUDA)
+python -m benchmarks.run_suite --config benchmarks/configs/protocol_final.yaml --use-gpu
+```
+
+### 3. قياس استهلاك الذاكرة (`Active RAM`) وزمن المعالج
+```bash
+python real_world_benchmark.py --dataset chb_mit --alpha 0.10 --out-dir results/chb_mit_profile
+python real_world_benchmark.py --dataset creditcard --alpha 0.10 --out-dir results/creditcard_profile
+python real_world_benchmark.py --dataset fashion_cnn --alpha 0.10 --out-dir results/fashion_profile
+```
+
+---
+
+## 📌 أبرز النتائج المرجعية المسجلة في التعميم العابر للمجالات
+
+- **المجال الطبي العصبي (`CHB-MIT Raw Scalp EEG`, `248,364` نافذة تدريب × `28` ميزة):** عند ضغط **95%** (`5%` فقط من البيانات)، حقق `XGBoost` استدعاء نوبات صرع `26.19%` و`Macro-F1 = 49.09%` متفوقاً على التدريب على البيانات الكاملة `100%` (`25.20%` Recall و`47.42%` F1)، مع خفض الذاكرة النشطة `Active RAM` بنسبة **84.2%** (`819.7 MB -> 129.3 MB`) وزمن المعالج بنسبة **93.4%**.
+- **المجال المالي (`Kaggle ULB Credit Card Fraud`, `227,845` معاملة تدريب، عدم توازن `577:1`):** عند ضغط **90%**، حققت `NawaCoreset` استدعاء احتيال `87.76%` في كل من `RandomForest` و`XGBoost` مقابل `82.65%` و`78.57%` للبيانات الكاملة `100%`، وعند ضغط **98%** حقق `RandomForest` تسريعاً قدره **112.7x** مع استدعاء `82.65%`.
+- **الرؤية الحاسوبية (`Fashion-MNIST` & `MNIST` 64-D CNN Embeddings):** عند ضغط **98.5%** لحماية الأنماط النادرة داخل الفئة الواحدة، تفوقت على `Stratified Random` بفارق **`+11.20%` إلى `+47.72%`** في `Rare-Pattern Recall` عبر النماذج المختبرة.
